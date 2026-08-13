@@ -226,18 +226,6 @@ si reemplazaba a Piper como motor principal, con clonación de voz como benefici
 | Clonación de voz | no | sí, con un `.wav` de referencia |
 | GPU necesaria | no | sí, recomendable |
 
-Siguiendo tu propia regla ("si la latencia es inaceptable para un entorno en vivo, usa
-Piper"), **el motor activo queda en Piper** (`config.TTS_ENGINE = "piper"`): casi 5 minutos
-de carga y 1.5–3 segundos de silencio antes de cada respuesta no es aceptable para un
-push-to-talk en vivo, por más que la calidad de voz de XTTS sea superior. XTTSv2 queda
-completo y funcional en `core/voz_xtts.py` por si en el futuro preferís priorizar
-clonación de voz sobre velocidad (GPU más rápida, o tolerancia a la espera inicial) —
-cambiar de motor es una sola línea en `config.py`, sin tocar el resto del código.
-
-*Nota sobre el modelo de voz que sugeriste (`es_ES-carlota-x_low`): pese al nombre, es un
-modelo de calidad **baja** (el sufijo `x_low` lo indica). Se mantiene `es_MX-claude-high`,
-ya validado y de calidad alta, como voz activa.*
-
 **Streaming implementado** (para el motor activo, Piper): `voz_piper.synthesize_stream()`
 entrega el audio frase por frase a medida que Piper las sintetiza, y
 `voice_output.speak()` las reproduce en un `sd.OutputStream` continuo — Jarvis empieza a
@@ -275,17 +263,4 @@ Para no tener que abrir una terminal cada vez:
 - **Acceso directo "Jarvis OS" en el Escritorio** — apunta al mismo `.bat`; es el atajo
   más rápido para uso diario.
 
-## Estado
 
-- [x] Paso 1 — estructura de directorios y `requirements.txt`
-- [x] Paso 2 — voz local (push-to-talk + whisper + piper) — confirmado
-- [x] Paso 3 — enrutador y skills
-- [x] Paso 4 — memoria (vault) — resuelto dentro de `skills/vault.py`
-- [x] Paso 5 — HUD — confirmado visualmente, y ahora con la voz integrada adentro
-- [x] Paso 6 — simulación del "día real" — ejecutada y verificada
-- [x] Todo el proyecto reescrito en español neutro (código, voz, documentación)
-- [x] HUD + voz unificados en un solo punto de entrada (`hud/dashboard.py`), con cierre limpio verificado
-- [x] Fase A — aprendizaje continuo y skills auto-expandibles, 100% local sin API
-- [x] Fase B — protocolo anti-crash, skills de sistema operativo, respuesta rápida
-- [x] Fase C — motor de voz neuronal evaluado con datos reales; Piper confirmado como
-      motor activo (streaming agregado); XTTSv2 disponible como alternativa
