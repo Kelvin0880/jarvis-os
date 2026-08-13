@@ -1,0 +1,23 @@
+# === JARVIS OS — dependencias ===
+# Autor: Kelvin Gomez
+#
+# XTTSv2 (motor de voz alternativo, no activo por defecto — ver README,
+# Fase C) no está acá: son ~varios GB de torch+CUDA y solo hace falta
+# si en algún momento cambiás TTS_ENGINE a "xtts". Instrucciones de
+# instalación completas en el README.
+
+# --- Pieza 3: Voz local (oidos y boca) ---
+pynput>=1.7.6          # detecta la barra espaciadora (push-to-talk), sin permisos de admin
+sounddevice>=0.4.6     # captura de audio del microfono
+numpy>=1.26.0           # buffer de audio en memoria
+faster-whisper>=1.0.0   # STT local (oidos), rapido en CPU
+piper-tts>=1.2.0        # TTS local (boca), voz natural 100% offline
+
+# --- Pieza 2: Memoria (vault) ---
+python-frontmatter>=1.1.0  # leer/escribir metadatos YAML en los .md del vault
+
+# --- Pieza 4: El HUD ---
+textual>=0.52.0         # interfaz de terminal oscura, pantalla completa, sin scroll
+
+# --- Utilidades ---
+python-dateutil>=2.9.0

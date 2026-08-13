@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+voices/*.onnx
+.cache/
+
+# Datos personales (notas, planes, gastos, correcciones): nunca al
+# repo público. El vault se recrea solo al primer uso — ver README.
+vault/
